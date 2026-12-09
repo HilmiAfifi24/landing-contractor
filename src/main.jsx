@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, useReducedMotion } from 'motion/react';
 import Lenis from 'lenis';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X, ClipboardList, Workflow, Settings2, Database, GraduationCap, Rocket, CircleHelp, Check, ArrowRight, Mail, MapPin, Globe, MessageCircle } from 'lucide-react';
 import '../styles.css';
 import { Hero, Trust } from './Hero.jsx';
 import './modern.css';
@@ -114,25 +114,31 @@ function Audience() {
 
 function Implementation() {
   const steps = [
-    ['01', 'Konsultasi', 'Pahami kebutuhan bisnis Anda.'],
-    ['02', 'Pemetaan', 'Petakan proses kerja saat ini.'],
-    ['03', 'Konfigurasi', 'Sesuaikan sistem dengan proses.'],
-    ['04', 'Migrasi', 'Pindahkan data dengan aman.'],
-    ['05', 'Pelatihan', 'Siapkan tim untuk mulai bekerja.'],
-    ['06', 'Go-live', 'Pendampingan saat operasional.'],
+    ['01', 'Konsultasi', 'Pahami kebutuhan bisnis Anda.', ClipboardList],
+    ['02', 'Pemetaan', 'Petakan proses kerja saat ini.', Workflow],
+    ['03', 'Konfigurasi', 'Sesuaikan sistem dengan proses.', Settings2],
+    ['04', 'Migrasi', 'Pindahkan data dengan aman.', Database],
+    ['05', 'Pelatihan', 'Siapkan tim untuk mulai bekerja.', GraduationCap],
+    ['06', 'Go-live', 'Pendampingan saat operasional.', Rocket],
   ];
   return (
-    <section className="implementation section-wrap">
-      <Reveal>
-        <Intro eyebrow="06 — IMPLEMENTASI" text="Kami mendampingi Anda dari konsultasi pertama hingga sistem siap digunakan oleh seluruh tim.">
-          Mulai dalam<br /><em>enam langkah sederhana.</em>
-        </Intro>
-      </Reveal>
-      <Reveal className="steps">
-        {steps.map(([num, title, text]) => (
-          <div key={num}><b>{num}</b><h3>{title}</h3><p>{text}</p></div>
-        ))}
-      </Reveal>
+    <section className="implementation-modern" id="implementasi">
+      <div className="section-wrap">
+        <Reveal className="implementation-head">
+          <div><span className="eyebrow orange-text">06 — IMPLEMENTASI</span><h2>Mulai dengan langkah<br /><em>yang terarah.</em></h2></div>
+          <p>Kami mendampingi Anda dari konsultasi pertama hingga sistem siap digunakan oleh seluruh tim. Tidak ada proses yang terlewat.</p>
+        </Reveal>
+        <Reveal className="implementation-visual" delay={.1}>
+          <div className="implementation-line" />
+          {steps.map(([num, title, text, Icon], index) => (
+            <div className={`implementation-step step-${index + 1}`} key={num}>
+              <div className="step-node"><Icon size={19} /><span>{num}</span></div>
+              <div className="step-content"><span className="step-kicker">PHASE {num}</span><h3>{title}</h3><p>{text}</p><small><Check size={12} /> Didampingi tim NusaBuild</small></div>
+            </div>
+          ))}
+          <div className="implementation-badge"><span><Check size={16} /></span><div><small>READY TO BUILD</small><strong>Operasional lebih siap</strong></div></div>
+        </Reveal>
+      </div>
     </section>
   );
 }
@@ -146,15 +152,17 @@ function FAQ() {
     ['Berapa lama proses implementasinya?', 'Durasi bergantung pada cakupan modul dan kompleksitas proses. Kami akan menyusun timeline setelah konsultasi kebutuhan.'],
   ];
   return (
-    <section className="faq" id="faq">
-      <div className="section-wrap faq-inner">
-        <Reveal>
-          <Intro centered eyebrow="07 — PERTANYAAN UMUM">Masih punya<br /><em>pertanyaan?</em></Intro>
+    <section className="faq-modern" id="faq">
+      <div className="section-wrap faq-modern-inner">
+        <Reveal className="faq-modern-copy">
+          <span className="faq-orb"><CircleHelp size={28} /></span><span className="eyebrow orange-text">07 — PERTANYAAN UMUM</span>
+          <h2>Masih punya<br /><em>pertanyaan?</em></h2><p>Temukan jawaban singkat tentang implementasi, fitur, dan cara NusaBuild mendukung operasional konstruksi Anda.</p>
+          <a className="faq-contact" href="mailto:hello@nusabuild.id">Butuh jawaban lain? <strong>Hubungi kami <ArrowUpRight size={15} /></strong></a>
         </Reveal>
-        <Reveal className="faq-list">
+        <Reveal className="faq-modern-list" delay={.1}>
           {questions.map(([question, answer], i) => (
             <details open={i === 0} key={question}>
-              <summary>{question}<span>+</span></summary>
+              <summary><span className="faq-number">0{i + 1}</span><strong>{question}</strong><span className="faq-plus">+</span></summary>
               <p>{answer}</p>
             </details>
           ))}
@@ -166,28 +174,30 @@ function FAQ() {
 
 function CTA() {
   return (
-    <section className="cta section-wrap" id="demo">
-      <div className="cta-glow" />
-      <span className="eyebrow">SIAP UNTUK LANGKAH BERIKUTNYA?</span>
-      <h2>Bangun masa depan<br /><em>yang lebih terintegrasi.</em></h2>
-      <p>Diskusikan kebutuhan perusahaan Anda bersama tim kami dan temukan konfigurasi ERP yang paling sesuai.</p>
-      <a className="button button-light" href="mailto:hello@nusabuild.id">Jadwalkan Demo Sekarang <ArrowUpRight size={17} /></a>
+    <section className="cta-modern section-wrap" id="demo">
+      <div className="cta-grid" /><div className="cta-orb cta-orb-one" /><div className="cta-orb cta-orb-two" />
+      <Reveal className="cta-modern-content">
+        <span className="cta-kicker"><i /> SIAP UNTUK LANGKAH BERIKUTNYA?</span>
+        <h2>Bangun masa depan<br /><em>yang lebih terintegrasi.</em></h2>
+        <p>Diskusikan kebutuhan perusahaan Anda bersama tim kami dan temukan konfigurasi ERP yang paling sesuai.</p>
+        <div className="cta-actions"><a className="button cta-primary" href="mailto:hello@nusabuild.id">Jadwalkan Demo Sekarang <ArrowUpRight size={17} /></a><a className="cta-secondary" href="#fitur">Jelajahi platform <ArrowRight size={16} /></a></div>
+        <div className="cta-proof"><span><Check size={13} /> Konsultasi tanpa biaya</span><span><Check size={13} /> Demo sesuai proses Anda</span><span><Check size={13} /> Tanpa komitmen</span></div>
+      </Reveal>
+      <div className="cta-float cta-float-one"><span>24</span><small>Proyek aktif<br /><b>dalam kendali</b></small></div>
+      <div className="cta-float cta-float-two"><Check size={16} /><small>Siap implementasi</small></div>
     </section>
   );
 }
 
 function Footer() {
   return (
-    <footer className="footer section-wrap">
-      <a className="brand" href="#top"><span className="brand-mark">N</span><span>Nusa<span>Build</span></span></a>
-      <p>ERP konstruksi untuk tim yang membangun masa depan.</p>
-      <div>
-        <a href="#fitur">Fitur</a>
-        <a href="#alur">Cara Kerja</a>
-        <a href="#faq">FAQ</a>
-        <a href="mailto:hello@nusabuild.id">Kontak</a>
+    <footer className="footer-modern">
+      <div className="section-wrap footer-main">
+        <div className="footer-brand"><a className="brand" href="#top"><span className="brand-mark">N</span><span>Nusa<span>Build</span></span></a><p>ERP konstruksi untuk menghubungkan proyek, keuangan, lapangan, procurement, dan SDM dalam satu sistem.</p><div className="footer-social"><a href="#" aria-label="Website"><Globe size={16} /></a><a href="mailto:hello@nusabuild.id" aria-label="Hubungi kami"><MessageCircle size={16} /></a></div></div>
+        <div className="footer-links"><div><strong>Platform</strong><a href="#fitur">Fitur</a><a href="#alur">Cara Kerja</a><a href="#implementasi">Implementasi</a></div><div><strong>Perusahaan</strong><a href="#untuk-siapa">Untuk Siapa</a><a href="#faq">FAQ</a><a href="#demo">Jadwalkan Demo</a></div></div>
+        <div className="footer-contact"><strong>Mari bicara</strong><p>Punya pertanyaan tentang operasional Anda?</p><a href="mailto:hello@nusabuild.id"><Mail size={15} /> hello@nusabuild.id</a><span><MapPin size={15} /> Jakarta, Indonesia</span></div>
       </div>
-      <small>© 2024 NusaBuild. Built for builders.</small>
+      <div className="section-wrap footer-bottom"><span>© 2024 NusaBuild. Built for builders.</span><div><a href="#">Kebijakan Privasi</a><a href="#">Ketentuan Layanan</a><a href="#top">Kembali ke atas ↑</a></div></div>
     </footer>
   );
 }

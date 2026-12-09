@@ -1,0 +1,81 @@
+/* ===== problems.css — import setelah modern.css ===== */
+.pb{padding:90px 0 110px}
+.pb-head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px}
+.pb-head h2{font-size:clamp(32px,3.8vw,48px);letter-spacing:-2px;margin:16px 0 0;max-width:640px}
+.pb-head em{background:linear-gradient(transparent 68%,#ffd84d99 68%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
+.pb-head p{color:var(--muted);line-height:1.8;max-width:340px;margin:0;font-size:14px}
+
+.pb-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:52px}
+.pb-c1{grid-column:span 7}.pb-c2{grid-column:span 5}.pb-c3{grid-column:span 5}.pb-c4{grid-column:span 7}
+.pb-c1,.pb-c2,.pb-c3,.pb-c4{display:flex}
+
+.pb-card{position:relative;overflow:hidden;width:100%;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 18px 24px;transition:transform .35s,box-shadow .35s,border-color .35s}
+.pb-card:before{content:'';position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),#1f4fd817,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.pb-card:hover{transform:translateY(-6px);border-color:#cfdcff;box-shadow:0 26px 60px #1f4fd818}
+.pb-card:hover:before{opacity:1}
+.pb-num{align-self:flex-start;margin:20px 0 12px 6px;font-size:11px;font-weight:700;color:var(--blue);background:#eef3ff;padding:4px 10px;border-radius:99px;letter-spacing:.5px}
+.pb-card h3{font:800 20px Manrope;letter-spacing:-.6px;margin:0 6px 8px}
+.pb-card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 6px;max-width:420px}
+
+.pb-vis{position:relative;height:170px;border-radius:14px;overflow:hidden;border:1px solid #edf1fa;background:radial-gradient(#1f4fd81a 1px,transparent 1px),linear-gradient(180deg,#f5f8ff,#fff);background-size:16px 16px,100% 100%}
+
+/* pill & chip */
+.pb-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:6px 11px;border-radius:99px;white-space:nowrap}
+.pb-pill i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pbping 1.6s infinite}
+.pb-pill.danger{color:#d9432f;background:#fff0ec}
+@keyframes pbping{0%{box-shadow:0 0 0 0 #ef6b5799}100%{box-shadow:0 0 0 8px #ef6b5700}}
+.pb-chip{position:absolute;display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;padding:8px 12px;border-radius:10px;background:#fff;border:1px solid #e6ecf7;box-shadow:0 8px 22px #1f4fd80f;animation:pbfloat 6s ease-in-out infinite;white-space:nowrap}
+.pb-chip.green{color:#1a8a5a}.pb-chip.blue{color:var(--blue)}.pb-chip.red{color:#d9432f}
+@keyframes pbfloat{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-9px) rotate(calc(var(--r) * -1))}}
+.pb-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff0ec;box-shadow:0 8px 24px #ef6b5733}
+
+/* bars */
+.pb-tag{position:absolute;right:12px;top:12px}
+.pb-bars{position:absolute;inset:48px 22px 30px;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid #dfe6f2}
+.pb-bp{display:flex;align-items:flex-end;gap:4px;height:100%;flex:1;justify-content:center}
+.pb-bp i{display:block;width:14px;border-radius:5px 5px 0 0}
+.pb-bp .b{background:#d6dfee}
+.pb-bp .r{background:linear-gradient(180deg,#4f7cff,#1f4fd8)}
+.pb-bp .r.over{background:linear-gradient(180deg,#ff8a73,#ef6b57)}
+.pb-legend{position:absolute;left:22px;top:14px;display:flex;gap:14px;font-size:10px;color:#8794a4}
+.pb-legend span{display:flex;align-items:center;gap:5px}
+.pb-legend i{width:8px;height:8px;border-radius:3px}
+.pb-legend .b{background:#d6dfee}.pb-legend .r{background:var(--blue)}
+
+/* late */
+.pb-late{position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.pb-lrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e8eef8;border-radius:12px;padding:10px 12px;box-shadow:0 8px 22px #1f4fd80d}
+.pb-lrow>div{flex:1;min-width:0}
+.pb-lrow small,.pb-lrow strong{display:block}
+.pb-lrow small{font-size:10px;color:#99a5b2;margin-bottom:3px}
+.pb-lrow strong{font-size:12px}
+.pb-clock{width:38px;height:38px;flex:none}
+.pb-clock circle{fill:#fff;stroke:#e0e7f3;stroke-width:3}
+.pb-clock line{stroke:var(--ink);stroke-width:3;stroke-linecap:round;transform-origin:24px 24px}
+.pb-clock .mh{stroke:#ef6b57;animation:pbspin 4s linear infinite}
+.pb-clock .hh{animation:pbspin 48s linear infinite}
+@keyframes pbspin{to{transform:rotate(360deg)}}
+.pb-skel{display:grid;gap:8px}
+.pb-skel i{display:block;height:9px;border-radius:6px;background:linear-gradient(90deg,#e9eef7 25%,#f8faff 50%,#e9eef7 75%);background-size:200% 100%;animation:pbshim 1.8s linear infinite}
+.pb-skel i:nth-child(2){width:78%}.pb-skel i:nth-child(3){width:52%}
+@keyframes pbshim{to{background-position:-200% 0}}
+
+/* chain */
+.pb-chain{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 20px}
+.pb-node{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:10px 13px;border-radius:11px;background:#fff;border:1px solid #e6ecf7;box-shadow:0 8px 22px #1f4fd80f;color:#40536d}
+.pb-node.stuck{color:#d9432f;background:#fff0ec;border-color:#ffd5cc;animation:pbshake 2.8s ease-in-out infinite}
+.pb-link{flex:1;min-width:12px;height:2px;background:repeating-linear-gradient(90deg,#b9ccff 0 6px,transparent 6px 12px);background-size:12px 2px;animation:pbdash 1s linear infinite}
+.pb-link:nth-of-type(3){background:repeating-linear-gradient(90deg,#ffb4a6 0 6px,transparent 6px 12px);background-size:12px 2px}
+@keyframes pbdash{to{background-position:12px 0}}
+@keyframes pbshake{0%,86%,100%{transform:translateX(0)}90%{transform:translateX(-4px)}94%{transform:translateX(4px)}98%{transform:translateX(-2px)}}
+
+@media(max-width:900px){
+.pb-head{flex-direction:column;align-items:flex-start;gap:20px}
+.pb-c1,.pb-c2,.pb-c3,.pb-c4{grid-column:span 12}
+}
+@media(max-width:640px){
+.pb{padding:60px 0 80px}
+.pb-chain{padding:0 12px;gap:5px}
+.pb-node{padding:8px 9px;font-size:11px}
+.pb-chip:nth-child(n+3){display:none}
+}

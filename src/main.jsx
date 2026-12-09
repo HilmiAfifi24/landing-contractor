@@ -10,6 +10,8 @@ import { Problems } from './Problems.jsx';
 import './problems.css';
 import { Features } from './Features.jsx';
 import './features.css';
+import { Flow } from './Flow.jsx';
+import './flow.css';
 
 const reveal = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
 const transition = { duration: 0.65, ease: 'easeOut' };
@@ -52,35 +54,6 @@ function Intro({ eyebrow, children, text, centered = false }) {
       <h2>{children}</h2>
       <p>{text}</p>
     </div>
-  );
-}
-
-function Flow() {
-  const items = [
-    ['01', 'Sales', <>Prospek &<br />quotation</>],
-    ['02', 'Project', <>SPK &<br />pelaksanaan</>],
-    ['03', 'Procurement', <>Material &<br />vendor</>],
-    ['04', 'Field Ops', <>Progress &<br />dokumentasi</>],
-    ['05', 'Finance', <>Billing &<br />collection</>],
-    ['06', 'HR & Payroll', <>Tim &<br />kinerja</>],
-  ];
-  return (
-    <section className="flow-section" id="alur">
-      <div className="section-wrap">
-        <Reveal className="flow-head">
-          <div>
-            <span className="eyebrow orange-text">03 — SATU DATA UNTUK SEMUA DIVISI</span>
-            <h2>Satu alur. <em>Tanpa putus.</em></h2>
-          </div>
-          <p>Data tidak berhenti di satu divisi. Setiap proses menjadi fondasi untuk proses berikutnya.</p>
-        </Reveal>
-        <Reveal className="flow-line">
-          {items.map(([num, title, desc]) => (
-            <div className="flow-item" key={title}><i>{num}</i><b>{title}</b><span>{desc}</span></div>
-          ))}
-        </Reveal>
-      </div>
-    </section>
   );
 }
 

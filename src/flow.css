@@ -1,0 +1,53 @@
+/* ===== flow.css — import setelah features.css (butuh keyframes drift dari modern.css) ===== */
+.fl{position:relative;isolation:isolate;overflow:hidden;background:var(--navy);color:#fff;padding:110px 0 130px}
+.fl:before{content:'';position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000,transparent 75%)}
+.fl-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.fl-bg i{position:absolute;border-radius:50%;filter:blur(90px);animation:drift 16s ease-in-out infinite alternate}
+.fl-bg i:nth-child(1){width:520px;height:520px;background:#1f4fd8;opacity:.4;left:-120px;top:-140px}
+.fl-bg i:nth-child(2){width:420px;height:420px;background:#ffc928;opacity:.12;right:-80px;bottom:-120px;animation-delay:-7s}
+
+.fl .eyebrow{color:var(--yellow)}
+.fl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.fl-head h2{font-size:clamp(36px,4.4vw,56px);letter-spacing:-2.4px;margin:18px 0 0;color:#fff}
+.fl-head em{color:var(--yellow);background:none}
+.fl-side{max-width:320px}
+.fl-side p{color:#aab9c8;font-size:13px;line-height:1.75;margin:0}
+.fl-count{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 14px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff22;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.fl-count i{width:7px;height:7px;border-radius:50%;background:var(--yellow);animation:ping 1.6s infinite;box-shadow:0 0 0 0 #ffc92899}
+
+/* line */
+.fl-line{position:relative;display:grid;grid-template-columns:repeat(6,1fr);margin-top:90px}
+.fl-track{position:absolute;top:32px;left:8.333%;right:8.333%;height:2px;background:repeating-linear-gradient(90deg,#34508a 0 6px,transparent 6px 12px)}
+.fl-fill{position:absolute;inset:-1px 0;height:4px;border-radius:4px;background:linear-gradient(90deg,#4f7cff,var(--yellow));box-shadow:0 0 18px #ffc92877;transform-origin:left}
+.fl-fill.v{display:none}
+.fl-packet{position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:#ffd24d;box-shadow:0 0 14px 4px #ffc92888;animation:flmove 3.6s linear infinite}
+@keyframes flmove{0%{left:0;opacity:0}10%,90%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+
+/* item */
+.fl-item{position:relative;z-index:1;text-align:center;padding:0 6px}
+.fl-node{position:relative;display:grid;place-items:center;width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:var(--navy);border:1px solid #35508a;color:#7f98c4;transition:all .5s ease}
+.fl-item.on .fl-node{background:linear-gradient(135deg,#ffd24d,#ffb800);color:var(--navy);border-color:#ffd24d;box-shadow:0 0 0 8px #ffc92822,0 14px 40px #ffc92855;transform:scale(1.06)}
+.fl-item.cur .fl-node:after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--yellow);animation:flring 1.8s ease-out infinite}
+@keyframes flring{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+.fl-num{display:block;font-size:10px;letter-spacing:1.6px;color:#5f7aa8;margin-bottom:8px}
+.fl-item b{display:block;font:700 15px Manrope;color:#9fb2d3;transition:color .5s}
+.fl-d{display:block;margin-top:8px;font-size:11px;line-height:1.55;color:#6f86ad;transition:color .5s}
+.fl-item.on b{color:#fff}
+.fl-item.on .fl-d{color:#aab9c8}
+.fl-chip{display:inline-block;margin-top:16px;padding:6px 11px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff1f;color:#dbe5ff;font-size:10px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .5s .15s,transform .5s .15s}
+.fl-item.on .fl-chip{opacity:1;transform:none}
+
+@media(max-width:900px){
+.fl-head{flex-direction:column;align-items:flex-start;gap:24px}
+}
+@media(max-width:760px){
+.fl{padding:80px 0 90px}
+.fl-line{grid-template-columns:1fr;gap:38px;margin-top:56px}
+.fl-track{top:32px;bottom:32px;left:31px;right:auto;width:2px;height:auto;background:repeating-linear-gradient(180deg,#34508a 0 6px,transparent 6px 12px)}
+.fl-fill.h{display:none}
+.fl-fill.v{display:block;inset:0 -1px;width:4px;height:auto;transform-origin:top;background:linear-gradient(180deg,#4f7cff,var(--yellow))}
+.fl-packet{display:none}
+.fl-item{display:grid;grid-template-columns:64px 1fr;column-gap:20px;text-align:left;align-items:start}
+.fl-node{grid-row:1/5;margin:0}
+.fl-chip{justify-self:start;margin-top:10px}
+}

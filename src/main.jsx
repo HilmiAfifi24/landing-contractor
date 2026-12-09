@@ -12,6 +12,9 @@ import { Features } from './Features.jsx';
 import './features.css';
 import { Flow } from './Flow.jsx';
 import './flow.css';
+import { Dashboard as ModernDashboard } from './Dashboard.jsx';
+import { Audience as ModernAudience } from './Audience.jsx';
+import './sections.css';
 
 const reveal = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
 const transition = { duration: 0.65, ease: 'easeOut' };
@@ -205,8 +208,8 @@ function App() {
         <Problems />
         <Features />
         <Flow />
-        <DashboardSection />
-        <Audience />
+        <ModernDashboard />
+        <ModernAudience />
         <Implementation />
         <FAQ />
         <CTA />

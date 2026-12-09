@@ -2,12 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, useReducedMotion } from 'motion/react';
 import Lenis from 'lenis';
-import { ArrowUpRight, ArrowRight, Check, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import '../styles.css';
 import { Hero, Trust } from './Hero.jsx';
 import './modern.css';
 import { Problems } from './Problems.jsx';
 import './problems.css';
+import { Features } from './Features.jsx';
+import './features.css';
 
 const reveal = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
 const transition = { duration: 0.65, ease: 'easeOut' };
@@ -27,13 +29,6 @@ function Reveal({ children, className = '', delay = 0 }) {
     </motion.div>
   );
 }
-
-const features = {
-  project: { number: '01 / 04', title: <>Kelola siklus proyek<br />dengan percaya diri.</>, desc: 'Semua tahapan proyek terdokumentasi dalam satu alur, sehingga tidak ada informasi penting yang hilang saat proyek berpindah dari sales ke operasional.', points: ['Quotation & approval', 'SPK dan addendum', 'Milestone & deliverable', 'Final work & BAST'] },
-  field: { number: '02 / 04', title: <>Pantau kondisi lapangan<br />tanpa menunggu.</>, desc: 'Daily report, foto lapangan, kendala, dan progres aktual terkumpul dalam satu sumber data yang mudah dipahami manajemen.', points: ['Daily construction report', 'Dokumentasi foto', 'S-Curve & working method', 'Actual vs planned progress'] },
-  finance: { number: '03 / 04', title: <>Kendalikan anggaran<br />sebelum terlambat.</>, desc: 'Setiap pengeluaran dapat ditelusuri ke proyek, anggaran, dokumen pendukung, dan status persetujuannya.', points: ['Budget vs realisasi', 'Payment request', 'Invoice & collection', 'Laporan laba rugi'] },
-  people: { number: '04 / 04', title: <>Tim yang terkelola,<br />proyek yang bergerak.</>, desc: 'Hubungkan kehadiran, izin, lembur, tunjangan, kinerja, dan payroll untuk keputusan SDM yang lebih objektif.', points: ['Absensi & jadwal kerja', 'Field worker database', 'KPI & performance', 'Slip gaji digital'] },
-};
 
 function Header() {
   const [open, setOpen] = useState(false);
@@ -56,75 +51,6 @@ function Intro({ eyebrow, children, text, centered = false }) {
       <span className="eyebrow orange-text">{eyebrow}</span>
       <h2>{children}</h2>
       <p>{text}</p>
-    </div>
-  );
-}
-
-function Features() {
-  const [active, setActive] = useState('project');
-  const item = features[active];
-  const tabs = [
-    ['project', 'Project Management', 'Dari kontrak hingga serah terima'],
-    ['field', 'Field Operations', 'Progress lapangan tanpa jeda'],
-    ['finance', 'Cost Control & Finance', 'Biaya terukur, keputusan lebih cepat'],
-    ['people', 'HRM & Payroll', 'Tim yang terkelola dengan baik'],
-  ];
-  return (
-    <section className="feature-section" id="fitur">
-      <Reveal className="section-intro centered">
-        <Intro centered eyebrow="02 — SATU PLATFORM" text="Dari penawaran hingga serah terima, setiap proses terhubung dalam satu alur kerja yang jelas.">
-          Semua yang dibutuhkan<br /><em>untuk bergerak maju.</em>
-        </Intro>
-      </Reveal>
-      <Reveal className="feature-layout">
-        <div className="feature-tabs">
-          {tabs.map(([id, title, sub], index) => (
-            <motion.button whileHover={{ x: 4 }} className={`feature-tab ${active === id ? 'active' : ''}`} onClick={() => setActive(id)} key={id}>
-              <span>0{index + 1}</span><strong>{title}</strong><small>{sub}</small><ArrowRight size={18} />
-            </motion.button>
-          ))}
-        </div>
-        <motion.div className="feature-detail" key={active} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={transition}>
-          <div className="feature-copy">
-            <span className="feature-number">{item.number}</span>
-            <h3>{item.title}</h3>
-            <p>{item.desc}</p>
-            <div className="feature-points">
-              {item.points.map((point) => <span key={point}><Check size={12} /> {point}</span>)}
-            </div>
-            <a href="#demo" className="text-link">Pelajari lebih lanjut <ArrowRight size={18} /></a>
-          </div>
-          <Timeline />
-        </motion.div>
-      </Reveal>
-    </section>
-  );
-}
-
-function Timeline() {
-  const steps = [
-    ['✓', 'Quotation disetujui', 'Sales · 02 Mei 2024', 'done'],
-    ['✓', 'SPK & kontrak dibuat', 'Legal · 05 Mei 2024', 'done'],
-    ['↗', 'Pelaksanaan proyek', 'Project team · Sedang berjalan', 'current'],
-    ['○', 'Serah terima', 'Menunggu penyelesaian', ''],
-  ];
-  return (
-    <div className="feature-art">
-      <div className="art-header"><span>PROJECT TIMELINE</span><b>● LIVE</b></div>
-      <div className="timeline">
-        {steps.map(([icon, title, sub, type]) => (
-          <div className={`timeline-item ${type}`} key={title}>
-            <i>{icon}</i>
-            <span><strong>{title}</strong><small>{sub}</small></span>
-            {type === 'current' && <b>68%</b>}
-          </div>
-        ))}
-      </div>
-      <div className="art-progress">
-        <span>Overall progress</span>
-        <strong>68% <small>+8.2% vs bulan lalu</small></strong>
-        <div><i /></div>
-      </div>
     </div>
   );
 }

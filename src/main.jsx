@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, useReducedMotion } from 'motion/react';
 import Lenis from 'lenis';
-import { ArrowUpRight, Menu, X, ClipboardList, Workflow, Settings2, Database, GraduationCap, Rocket, CircleHelp, Check, ArrowRight, Mail, MapPin, Globe, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Menu, X, Moon, Sun, ClipboardList, Workflow, Settings2, Database, GraduationCap, Rocket, CircleHelp, Check, ArrowRight, Mail, MapPin, Globe, MessageCircle } from 'lucide-react';
 import '../styles.css';
 import { Hero, Trust } from './Hero.jsx';
 import './modern.css';
@@ -15,6 +15,7 @@ import './flow.css';
 import { Dashboard as ModernDashboard } from './Dashboard.jsx';
 import { Audience as ModernAudience } from './Audience.jsx';
 import './sections.css';
+import './dark.css';
 
 const reveal = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
 const transition = { duration: 0.65, ease: 'easeOut' };
@@ -35,7 +36,7 @@ function Reveal({ children, className = '', delay = 0 }) {
   );
 }
 
-function Header() {
+function Header({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false);
   const links = [['Fitur', '#fitur'], ['Cara Kerja', '#alur'], ['Untuk Siapa', '#untuk-siapa'], ['FAQ', '#faq']];
   return (
@@ -44,6 +45,7 @@ function Header() {
       <nav className={`nav-links ${open ? 'open' : ''}`}>
         {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
       </nav>
+      <button className="theme-toggle" type="button" aria-label={theme === 'dark' ? 'Aktifkan light mode' : 'Aktifkan dark mode'} aria-pressed={theme === 'dark'} onClick={onToggleTheme}>{theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}</button>
       <a className="button button-small button-primary nav-cta" href="#demo">Jadwalkan Demo <ArrowUpRight size={17} /></a>
       <button className="menu-toggle" aria-label="Buka menu" onClick={() => setOpen(!open)}>{open ? <X size={23} /> : <Menu size={23} />}</button>
     </header>
@@ -203,15 +205,22 @@ function Footer() {
 }
 
 function App() {
+  const [theme, setTheme] = useState(() => localStorage.getItem('nusabuild-theme') || 'light');
+
   useEffect(() => {
     const lenis = new Lenis({ autoRaf: true, smoothWheel: true });
     return () => lenis.destroy();
   }, []);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('nusabuild-theme', theme);
+  }, [theme]);
+
   return (
     <>
       <div className="noise" />
-      <Header />
+      <Header theme={theme} onToggleTheme={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} />
       <main id="top">
         <Hero />
         <Trust />

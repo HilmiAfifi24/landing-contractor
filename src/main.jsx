@@ -157,7 +157,7 @@ function FAQ() {
         <Reveal className="faq-modern-copy">
           <span className="faq-orb"><CircleHelp size={28} /></span><span className="eyebrow orange-text">07 — PERTANYAAN UMUM</span>
           <h2>Masih punya<br /><em>pertanyaan?</em></h2><p>Temukan jawaban singkat tentang implementasi, fitur, dan cara NusaBuild mendukung operasional konstruksi Anda.</p>
-          <a className="faq-contact" href="mailto:hello@nusabuild.id">Butuh jawaban lain? <strong>Hubungi kami <ArrowUpRight size={15} /></strong></a>
+          <a className="faq-contact" href="mailto:satya@morrusdigitalconnecting.com">Butuh jawaban lain? <strong>Hubungi kami <ArrowUpRight size={15} /></strong></a>
         </Reveal>
         <Reveal className="faq-modern-list" delay={.1}>
           {questions.map(([question, answer], i) => (
@@ -180,7 +180,7 @@ function CTA() {
         <span className="cta-kicker"><i /> SIAP UNTUK LANGKAH BERIKUTNYA?</span>
         <h2>Bangun masa depan<br /><em>yang lebih terintegrasi.</em></h2>
         <p>Diskusikan kebutuhan perusahaan Anda bersama tim kami dan temukan konfigurasi ERP yang paling sesuai.</p>
-        <div className="cta-actions"><a className="button cta-primary" href="mailto:hello@nusabuild.id">Jadwalkan Demo Sekarang <ArrowUpRight size={17} /></a><a className="cta-secondary" href="#fitur">Jelajahi platform <ArrowRight size={16} /></a></div>
+        <div className="cta-actions"><a className="button cta-primary" href="mailto:satya@morrusdigitalconnecting.com">Jadwalkan Demo Sekarang <ArrowUpRight size={17} /></a><a className="cta-secondary" href="#fitur">Jelajahi platform <ArrowRight size={16} /></a></div>
         <div className="cta-proof"><span><Check size={13} /> Konsultasi tanpa biaya</span><span><Check size={13} /> Demo sesuai proses Anda</span><span><Check size={13} /> Tanpa komitmen</span></div>
       </Reveal>
       <div className="cta-float cta-float-one"><span>24</span><small>Proyek aktif<br /><b>dalam kendali</b></small></div>
@@ -193,9 +193,9 @@ function Footer() {
   return (
     <footer className="footer-modern">
       <div className="section-wrap footer-main">
-        <div className="footer-brand"><a className="brand" href="#top"><span className="brand-mark">N</span><span>Nusa<span>Build</span></span></a><p>ERP konstruksi untuk menghubungkan proyek, keuangan, lapangan, procurement, dan SDM dalam satu sistem.</p><div className="footer-social"><a href="#" aria-label="Website"><Globe size={16} /></a><a href="mailto:hello@nusabuild.id" aria-label="Hubungi kami"><MessageCircle size={16} /></a></div></div>
+        <div className="footer-brand"><a className="brand" href="#top"><span className="brand-mark">N</span><span>Nusa<span>Build</span></span></a><p>ERP konstruksi untuk menghubungkan proyek, keuangan, lapangan, procurement, dan SDM dalam satu sistem.</p><div className="footer-social"><a href="#" aria-label="Website"><Globe size={16} /></a><a href="mailto:satya@morrusdigitalconnecting.com" aria-label="Hubungi kami"><MessageCircle size={16} /></a></div></div>
         <div className="footer-links"><div><strong>Platform</strong><a href="#fitur">Fitur</a><a href="#alur">Cara Kerja</a><a href="#implementasi">Implementasi</a></div><div><strong>Perusahaan</strong><a href="#untuk-siapa">Untuk Siapa</a><a href="#faq">FAQ</a><a href="#demo">Jadwalkan Demo</a></div></div>
-        <div className="footer-contact"><strong>Mari bicara</strong><p>Punya pertanyaan tentang operasional Anda?</p><a href="mailto:hello@nusabuild.id"><Mail size={15} /> hello@nusabuild.id</a><span><MapPin size={15} /> Jakarta, Indonesia</span></div>
+        <div className="footer-contact"><strong>Mari bicara</strong><p>Punya pertanyaan tentang operasional Anda?</p><a href="mailto:satya@morrusdigitalconnecting.com"><Mail size={15} /> satya@morrusdigitalconnecting.com</a><span><MapPin size={15} /> Jakarta, Indonesia</span></div>
       </div>
       <div className="section-wrap footer-bottom"><span>© 2024 NusaBuild. Built for builders.</span><div><a href="#">Kebijakan Privasi</a><a href="#">Ketentuan Layanan</a><a href="#top">Kembali ke atas ↑</a></div></div>
     </footer>
